@@ -1,5 +1,7 @@
 # keizaal-linux
 
+**English** | [Français](README.fr.md)
+
 Install [Keizaal Online](https://keizaal.com), the Skyrim roleplay server, on Linux.
 
 Keizaal officially supports Windows only. These scripts run its launcher inside Skyrim's own Proton
