@@ -63,17 +63,21 @@ if [[ ! -f "${keizaal_path}" ]]; then
   exit 1
 fi
 
+# The menu entry starts the launcher through this script, so that its updates can finish
+start_script="${HOME}/.local/bin/keizaal-online.sh"
+install -D "${script_dir}/keizaal-online.sh" "${start_script}"
+
 # Create menu entry
 apps_dir="${HOME}/.local/share/applications"
 mkdir -p "${apps_dir}"
 
 # It also receives the Discord login (skyrim-rp://) and Nexus downloads (nxm://)
-# shortcut: no quotes in Exec because xdg-open breaks on them, use a wrapper script if the path has spaces
+# shortcut: no quotes in Exec because xdg-open breaks on them, so paths with spaces do not work
 cat >"${apps_dir}/keizaal.desktop" <<EOF
 [Desktop Entry]
 Type=Application
 Name=Keizaal Online
-Exec=protontricks-launch --appid ${STEAMAPP_ID} ${keizaal_path} --no-sandbox %u
+Exec=${start_script} ${keizaal_path} --no-sandbox %u
 MimeType=x-scheme-handler/skyrim-rp;x-scheme-handler/nxm;
 Categories=Game;
 EOF

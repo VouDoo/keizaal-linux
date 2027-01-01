@@ -34,7 +34,7 @@ rm -rf "${game_dir}"
 rm -rf "${prefix_dir%/compatdata/*}/keizaal-depots"
 
 # Remove menu entry and link settings
-rm -f "${HOME}/.local/share/applications/keizaal.desktop"
+rm -f "${HOME}/.local/share/applications/keizaal.desktop" "${HOME}/.local/bin/keizaal-online.sh"
 mimeapps="${HOME}/.config/mimeapps.list"
 if [[ -f "${mimeapps}" ]]; then
   sed -i --follow-symlinks -E '/^x-scheme-handler\/(skyrim-rp|nxm)=keizaal\.desktop;?$/d' "${mimeapps}"

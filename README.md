@@ -59,6 +59,8 @@ Nexus Mods sign-in. To remove the sign-in too, sign out of Nexus Mods in the lau
   the new numbers to put there.
 - **Nexus sign-in:** Mod Organizer 2 needs `cmdkey`, which Wine doesn't have. `cmdkey.exe` is a small
   replacement. Its source and build command are in `cmdkey.c`.
+- **Launcher updates:** protontricks stops everything when the launcher closes, including the update it
+  just started. The menu entry uses `keizaal-online.sh`, which waits for the update to finish.
 - **Links:** the menu entry also opens `nxm://` links (Nexus downloads) and `skyrim-rp://` links
   (Discord login) with the launcher.
 
@@ -68,6 +70,7 @@ Nexus Mods sign-in. To remove the sign-in too, sign out of Nexus Mods in the lau
 |---|---|
 | Stuck on "Waiting for Steam to start Game data..." | `install.sh` must be running during the One-click install |
 | Mod Organizer 2 closes after a few seconds, without signing in | `windows/system32/cmdkey.exe` must exist in the prefix. Run `install.sh` again |
+| "Restart & Update" closes the launcher, but the version stays the same | Get the latest version of this project and run `install.sh` again |
 | "Slow download" does nothing | `xdg-mime query default x-scheme-handler/nxm` must print `keizaal.desktop` |
 | Launch blocked by "Mod conflicts" with `cc...` and `_ResourcePack` files | Click **Repair**: they are official extras that the server doesn't use |
 | Stuck on Skyrim's main menu | Never click New, Continue or Load. Press `F2` to show the Keizaal screen, or choose another server in the launcher |
